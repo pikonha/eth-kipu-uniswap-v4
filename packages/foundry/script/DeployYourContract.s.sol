@@ -2,7 +2,7 @@
 pragma solidity ^0.8.19;
 
 import "./DeployHelpers.s.sol";
-import "../contracts/YourContract.sol";
+import "../contracts/SwapModule.sol";
 
 /**
  * @notice Deploy script for YourContract contract
@@ -25,6 +25,8 @@ contract DeployYourContract is ScaffoldETHDeploy {
      *      - Export contract addresses & ABIs to `nextjs` packages
      */
     function run() external ScaffoldEthDeployerRunner {
-        new YourContract(deployer);
+        address universalRouter = 0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af;
+        address permit2 = 0x000000000022D473030F116dDEE9F6B43aC78BA3;
+        new SwapModule(payable(universalRouter), permit2);
     }
 }
